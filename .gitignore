@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Run outputs: the results folder is kept empty in the repository
+results/*
+!results/.gitkeep
+
+# Gurobi
+*.log
+gurobi.lic

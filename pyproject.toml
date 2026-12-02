@@ -1,0 +1,24 @@
+[project]
+name = "graf"
+version = "0.1.0"
+description = "Two-level graph aggregation matheuristic for large-scale reverse supply chain network design"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "gurobipy==13.0.2",  # the version of the paper; needs a full Gurobi license (see README)
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "openpyxl>=3.1",   # read the .xlsx data files
+]
+
+[project.optional-dependencies]
+# CPU pinning (--cpus, --ub-cpus, ...) on Windows and macOS; Linux needs nothing
+pinning = ["psutil>=5.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["graf"]
